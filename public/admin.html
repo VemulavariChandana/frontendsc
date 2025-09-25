@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - ServiceConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+<div class="container">
+  <h3>Admin Panel</h3>
+  <div id="authArea" class="mb-3">
+    <input id="adminEmail" placeholder="admin email" class="form-control mb-2" />
+    <input id="adminPass" placeholder="password" type="password" class="form-control mb-2" />
+    <button id="adminLoginBtn" class="btn btn-primary">Login as Admin</button>
+  </div>
+  <div id="adminUI" style="display:none;">
+    <h5>Services</h5>
+    <div id="serviceForm" class="mb-3">
+      <input id="s_name" placeholder="Service name" class="form-control mb-2" />
+      <input id="s_provider" placeholder="Provider name" class="form-control mb-2" />
+      <input id="s_exp" placeholder="Experience" class="form-control mb-2" />
+      <input id="s_city" placeholder="City" class="form-control mb-2" />
+      <input id="s_phone" placeholder="Phone" class="form-control mb-2" />
+      <input id="s_price" placeholder="Price" class="form-control mb-2" />
+      <button id="createService" class="btn btn-success mb-3">Create Service</button>
+    </div>
+    <div id="servicesList"></div>
+
+    <h5 class="mt-4">Bookings</h5>
+    <div id="bookingsList"></div>
+  </div>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>
