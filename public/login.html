@@ -5,23 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Login - ServiceConnect</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="p-4">
-<div class="container" style="max-width:480px;">
-  <h3>Login</h3>
-  <div id="alert"></div>
-  <form id="loginForm">
-    <div class="mb-3">
-      <label>Email</label>
-      <input required type="email" id="email" class="form-control">
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">ServiceConnect</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link btn btn-primary" href="register.html">Register</a></li>
+      </ul>
     </div>
-    <div class="mb-3">
-      <label>Password</label>
-      <input required type="password" id="password" class="form-control">
+  </div>
+</nav>
+
+<div class="auth-container">
+  <div class="shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+  </div>
+  <div class="auth-card">
+    <div class="text-center mb-4">
+      <h1 class="h3 mb-3 fw-normal">Sign In</h1>
+      <p>Welcome back to ServiceConnect</p>
     </div>
-    <button class="btn btn-primary" type="submit">Login</button>
-  </form>
+    <div id="alert"></div>
+    <form id="loginForm">
+      <div class="form-floating mb-3">
+        <input required type="email" id="email" class="form-control" placeholder="name@example.com">
+        <label for="email">Email address</label>
+      </div>
+      <div class="form-floating mb-3">
+        <input required type="password" id="password" class="form-control" placeholder="Password">
+        <label for="password">Password</label>
+      </div>
+      <button class="w-100 btn btn-lg btn-primary" type="submit">Sign In</button>
+    </form>
+    <p class="mt-4 text-center text-muted">Don't have an account? <a href="register.html">Register</a></p>
+  </div>
 </div>
+
 <script>
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -30,17 +64,19 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     const res = await fetch('http://localhost:8080/api/auth/login', {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({email, password})
+        body: JSON.stringify({email,password})
     });
     const data = await res.json();
+    const alertEl = document.getElementById('alert');
     if (res.ok) {
         localStorage.setItem('token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
         window.location.href = '/';
     } else {
-        document.getElementById('alert').innerHTML = `<div class="alert alert-danger">${data.error || JSON.stringify(data)}</div>`;
+        alertEl.innerHTML = `<div class="alert alert-danger">${data.error || 'Invalid credentials'}</div>`;
     }
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

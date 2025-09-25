@@ -5,32 +5,105 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin - ServiceConnect</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="p-4">
-<div class="container">
-  <h3>Admin Panel</h3>
-  <div id="authArea" class="mb-3">
-    <input id="adminEmail" placeholder="admin email" class="form-control mb-2" />
-    <input id="adminPass" placeholder="password" type="password" class="form-control mb-2" />
-    <button id="adminLoginBtn" class="btn btn-primary">Login as Admin</button>
-  </div>
-  <div id="adminUI" style="display:none;">
-    <h5>Services</h5>
-    <div id="serviceForm" class="mb-3">
-      <input id="s_name" placeholder="Service name" class="form-control mb-2" />
-      <input id="s_provider" placeholder="Provider name" class="form-control mb-2" />
-      <input id="s_exp" placeholder="Experience" class="form-control mb-2" />
-      <input id="s_city" placeholder="City" class="form-control mb-2" />
-      <input id="s_phone" placeholder="Phone" class="form-control mb-2" />
-      <input id="s_price" placeholder="Price" class="form-control mb-2" />
-      <button id="createService" class="btn btn-success mb-3">Create Service</button>
-    </div>
-    <div id="servicesList"></div>
+<body>
 
-    <h5 class="mt-4">Bookings</h5>
-    <div id="bookingsList"></div>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">ServiceConnect</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link btn btn-primary" href="register.html">Register</a></li>
+        <li class="nav-item"><button id="logoutBtn" class="btn btn-outline-danger d-none">Logout</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-container">
+  <div class="shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+  </div>
+  <div id="authArea">
+    <div class="auth-card">
+      <div class="text-center mb-4">
+        <h1 class="h3 mb-3 fw-normal">Admin Sign In</h1>
+        <p>Access the ServiceConnect Dashboard</p>
+      </div>
+      <div class="form-floating mb-3">
+        <input id="adminEmail" type="email" class="form-control" placeholder="admin@example.com">
+        <label for="adminEmail">Email address</label>
+      </div>
+      <div class="form-floating mb-3">
+        <input id="adminPass" type="password" class="form-control" placeholder="Password">
+        <label for="adminPass">Password</label>
+      </div>
+      <button id="adminLoginBtn" class="w-100 btn btn-lg btn-primary">Login</button>
+    </div>
+  </div>
+
+  <div id="adminUI" class="container mt-4" style="display:none;">
+    <h2 class="mb-4">Admin Panel</h2>
+    <div class="row">
+      <div class="col-lg-4">
+        <div class="auth-card mb-4">
+          <h5 class="card-title">Create Service</h5>
+          <div id="serviceForm">
+            <div class="form-floating mb-3">
+              <input id="s_name" placeholder="Service name" class="form-control">
+              <label for="s_name">Service Name</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input id="s_provider" placeholder="Provider name" class="form-control">
+              <label for="s_provider">Provider Name</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input id="s_exp" placeholder="Experience" class="form-control">
+              <label for="s_exp">Experience</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input id="s_city" placeholder="City" class="form-control">
+              <label for="s_city">City</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input id="s_phone" placeholder="Phone" class="form-control">
+              <label for="s_phone">Phone</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input id="s_price" placeholder="Price" class="form-control">
+              <label for="s_price">Price</label>
+            </div>
+            <button id="createService" class="btn btn-primary w-100">Create Service</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class_="auth-card mb-4">
+          <h5 class="card-title">Services</h5>
+          <div id="servicesList"></div>
+        </div>
+        <div class="auth-card">
+          <h5 class="card-title">Bookings</h5>
+          <div id="bookingsList"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
+
 <script src="admin.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

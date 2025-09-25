@@ -3,26 +3,141 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ServiceConnect - Landing</title>
+  <title>ServiceConnect - Your Trusted Partner for Home Services</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
   <div class="container">
-    <a class="navbar-brand" href="#">ServiceConnect</a>
-    <div>
-      <a class="btn btn-outline-primary me-2" href="login.html">Login</a>
-      <a class="btn btn-outline-success me-2" href="register.html">Register</a>
-      <a class="btn btn-outline-secondary" href="admin.html">Admin</a>
+    <a class="navbar-brand" href="index.html">ServiceConnect</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link btn btn-primary" href="register.html">Register</a></li>
+      </ul>
     </div>
   </div>
 </nav>
-<div class="container mt-4">
-  <h1>Find services near you</h1>
-  <p>Reference: urbancompany.com (Delhi-NCR)</p>
-  <div id="services" class="row"></div>
-</div>
+
+<!-- Hero Section -->
+<header id="home" class="hero-section">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Quality Services, On-Demand</h1>
+    <p class="lead my-3">Find and book top-rated professionals for all your home needs.</p>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="container">
+
+  <!-- Service Sections -->
+  <section id="services" class="service-section">
+    <h2>Our Services</h2>
+    <div class="row">
+        <div class="col-lg-4 col-md-6"><a href="#" class="service-card"><img src="https://images.pexels.com/photos/185030/pexels-photo-185030.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Painting Service"><div class="service-card-body"><h5 class="service-card-title">Wall Painting</h5></div></a></div>
+        <div class="col-lg-4 col-md-6"><a href="#" class="service-card"><img src="https://images.pexels.com/photos/3829227/pexels-photo-3829227.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Appliance Repair"><div class="service-card-body"><h5 class="service-card-title">Appliance Repair</h5></div></a></div>
+        <div class="col-lg-4 col-md-6"><a href="#" class="service-card"><img src="https://images.pexels.com/photos/5240543/pexels-photo-5240543.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Pest Control"><div class="service-card-body"><h5 class="service-card-title">Pest Control</h5></div></a></div>
+        <div class="col-lg-4 col-md-6"><a href="#" class="service-card"><img src="https://images.pexels.com/photos/4239037/pexels-photo-4239037.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Home Cleaning"><div class="service-card-body"><h5 class="service-card-title">Full Home Cleaning</h5></div></a></div>
+        <div class="col-lg-4 col-md-6"><a href="#" class="service-card"><img src="https://images.pexels.com/photos/4239014/pexels-photo-4239014.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Sofa Cleaning"><div class="service-card-body"><h5 class="service-card-title">Sofa & Carpet Cleaning</h5></div></a></div>
+        <div class="col-lg-4 col-md-6"><a href="#" class="service-card"><img src="https://images.pexels.com/photos/618848/pexels-photo-618848.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Bathroom Cleaning"><div class="service-card-body"><h5 class="service-card-title">Bathroom Cleaning</h5></div></a></div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section id="about" class="service-section why-choose-us-section text-center">
+    <h2>Why Choose ServiceConnect?</h2>
+    <div class="row mt-5">
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="service-card h-100">
+          <div class="icon-container mb-3"><i class="fas fa-user-shield fa-3x"></i></div>
+          <h5 class="service-card-title">Verified Professionals</h5>
+          <p>We connect you with experienced and background-checked service providers to ensure your safety.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="service-card h-100">
+          <div class="icon-container mb-3"><i class="fas fa-hand-holding-usd fa-3x"></i></div>
+          <h5 class="service-card-title">Upfront Pricing</h5>
+          <p>No hidden fees. You know the price before you book, ensuring transparency and trust.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="service-card h-100">
+          <div class="icon-container mb-3"><i class="fas fa-headset fa-3x"></i></div>
+          <h5 class="service-card-title">24/7 Customer Support</h5>
+          <p>Our dedicated customer support team is always here to help you with any questions or issues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="service-section testimonials-section">
+    <h2>What Our Customers Say</h2>
+    <div class="row">
+      <div class="col-lg-4 col-md-6">
+        <div class="testimonial-card">
+          <div class="testimonial-body">
+            <p>"Finding a reliable plumber has never been this easy. The booking process was seamless and the service was top-notch!"</p>
+          </div>
+          <div class="testimonial-footer">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User avatar">
+            <strong>Jessica M.</strong>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="testimonial-card">
+          <div class="testimonial-body">
+            <p>"The cleaning service was incredibly thorough. My apartment is sparkling! Highly recommend ServiceConnect to everyone."</p>
+          </div>
+          <div class="testimonial-footer">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User avatar">
+            <strong>David S.</strong>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="testimonial-card">
+          <div class="testimonial-body">
+            <p>"I used the appliance repair service for my washing machine. The technician was professional, on time, and fixed it quickly."</p>
+          </div>
+          <div class="testimonial-footer">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User avatar">
+            <strong>Emily R.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p class="mb-0">© 2023 ServiceConnect. All Rights Reserved.</p>
+    <div class="mt-2">
+      <a href="#" class="text-dark me-3"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="text-dark me-3"><i class="fab fa-twitter"></i></a>
+      <a href="#" classk="text-dark"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="app.js"></script>
+
 </body>
 </html>
